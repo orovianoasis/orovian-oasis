@@ -190,6 +190,30 @@ if (form) {
 
   form.addEventListener("change", saveFormDraft);
   restoreFormDraft();
+  applyPropertyTypeFromEntry();
+}
+
+// Category links share one form. Explicit category entry takes precedence over
+// a saved draft on navigation; the selected field stays editable and drives
+// the existing submission payload. General/direct entry has no new default.
+function applyPropertyTypeFromEntry() {
+  const typeInput = form?.querySelector('[name="propertyType"]');
+  if (!typeInput) return;
+  const entry = new URLSearchParams(window.location.search).get("type");
+  const type = entry === "commercial" ? "Commercial" :
+    entry === "residential" ? "Residential" : "";
+  if (!type) return;
+  // On refresh, preserve a visitor's own changes rather than reapplying the
+  // link default, provided the restored draft belongs to this same entry.
+  const isReload = performance.getEntriesByType("navigation")[0]?.type === "reload";
+  if (isReload) {
+    try {
+      const draft = JSON.parse(localStorage.getItem(FORM_DRAFT_KEY) || "null");
+      if (draft?.entryType === entry) return;
+    } catch { /* Apply the link default if storage is unavailable. */ }
+  }
+  typeInput.value = type;
+  saveFormDraft();
 }
 
 function setMessage(text, type = "") {
@@ -215,6 +239,7 @@ function getFormDraftData() {
     ownerStatus: data.get("ownerStatus") || "",
     timeline: data.get("timeline") || "",
     propertyType: data.get("propertyType") || "",
+    entryType: new URLSearchParams(window.location.search).get("type") || "",
     addPropertyDetails: addPropertyDetailsToggle?.checked ? "yes" : "no",
     propertyDetails: data.get("propertyDetails")?.trim() || "",
     savedAt: new Date().toISOString()

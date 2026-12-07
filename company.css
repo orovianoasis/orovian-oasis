@@ -42,3 +42,11 @@ html:is([data-portal-profile="mobile"],[data-portal-profile="fold-open"]) .porta
 html:is([data-portal-profile="mobile"],[data-portal-profile="fold-open"]) .portal-shell .portal-center-mark i {display:block!important;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,214,107,.48),transparent);}
 html:is([data-portal-profile="mobile"],[data-portal-profile="fold-open"]) .real-grid {grid-template-columns:minmax(0,1fr);}
 @media(max-width:760px){.portal-shell .portal-stage{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;}.real-grid{grid-template-columns:minmax(0,1fr);}}
+
+/* Revision 03: clickable property category cards, preserving their existing artwork. */
+.real-card {color:var(--ivory);text-decoration:none;cursor:pointer;transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;--card-accent:var(--gold);}
+.real-residential {--card-accent:var(--mint);}
+.real-card::after {content:"→";position:absolute;top:16px;right:20px;color:var(--card-accent);font-family:Inter,sans-serif;font-size:1.4rem;line-height:1;transition:transform .22s ease;}
+@media(hover:hover) and (pointer:fine){.real-card:hover{border-color:var(--card-accent);box-shadow:0 0 22px color-mix(in srgb,var(--card-accent) 22%,transparent);transform:translateY(-2px);}.real-card:hover::after{transform:translateX(3px);}}
+.real-card:focus-visible{outline:2px solid var(--card-accent);outline-offset:4px;}
+@media(prefers-reduced-motion:reduce){.real-card,.real-card::after{transition:none;}.real-card:hover,.real-card:hover::after{transform:none;}}
