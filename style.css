@@ -1273,3 +1273,33 @@ body.modal-open {
   outline-offset: 8px;
   border-radius: 999px;
 }
+
+/* Revision 05: compact inquiry fields; preserve the existing visual language. */
+#propertyForm .parcel-hint {
+  margin: 4px 1px 0;
+  color: #526176;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+#propertyForm .inquiry-pair {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: inherit;
+  align-items: start;
+}
+#propertyForm .inquiry-pair .field { min-width: 0; }
+#propertyForm .inquiry-company { grid-column: 1 / -1; }
+@media (max-width: 760px) {
+  #propertyForm .inquiry-pair { gap: 10px; }
+  #propertyForm .inquiry-pair input,
+  #propertyForm .inquiry-pair select { padding-inline: 9px; font-size: 0.86rem; }
+  #propertyForm .address-label-row { gap: 5px; }
+  #propertyForm #propertyAddress { padding-inline: 11px; font-size: 0.88rem; }
+}
+@media (max-width: 365px) {
+  #propertyForm .inquiry-pair { grid-template-columns: minmax(0, 1fr); }
+  #propertyForm .inquiry-pair input,
+  #propertyForm .inquiry-pair select { font-size: 0.94rem; padding-inline: 12px; }
+  #propertyForm .address-label-row { flex-wrap: wrap; }
+}

@@ -111,9 +111,7 @@ if (manualAddressModeInput && addressInput) {
     if (googlePlaceIdInput) googlePlaceIdInput.value = "";
     if (googleFormattedAddressInput) googleFormattedAddressInput.value = "";
 
-    addressInput.placeholder = manualModeOn
-      ? "Enter address, parcel ID, or property location"
-      : "Start typing the property address";
+    addressInput.placeholder = "Address, parcel ID, or location";
 
     addressInput.removeAttribute("readonly");
     addressInput.removeAttribute("disabled");
@@ -235,6 +233,7 @@ function getFormDraftData() {
     manualAddressMode: manualAddressModeInput?.checked ? "yes" : "no",
     firstName: data.get("firstName")?.trim() || "",
     lastName: data.get("lastName")?.trim() || "",
+    companyName: data.get("companyName")?.trim() || "",
     phone: data.get("phone")?.trim() || "",
     email: data.get("email")?.trim() || "",
     ownerStatus: data.get("ownerStatus") || "",
@@ -283,6 +282,8 @@ function restoreFormDraft() {
 
   if (firstNameInput) firstNameInput.value = draft.firstName || "";
   if (lastNameInput) lastNameInput.value = draft.lastName || "";
+  const companyNameInput = form.querySelector('[name="companyName"]');
+  if (companyNameInput) companyNameInput.value = draft.companyName || "";
   if (phoneInput) phoneInput.value = draft.phone || "";
   if (emailInput) emailInput.value = draft.email || "";
   if (ownerStatusInput) ownerStatusInput.value = draft.ownerStatus || "";
@@ -303,9 +304,7 @@ function restoreFormDraft() {
   document.body.classList.toggle("manual-address-active", draft.manualAddressMode === "yes");
 
   if (addressInput) {
-    addressInput.placeholder = draft.manualAddressMode === "yes"
-      ? "Enter address, parcel ID, or property location"
-      : "Start typing the property address";
+    addressInput.placeholder = "Address, parcel ID, or location";
   }
 }
 
@@ -327,7 +326,7 @@ function getFormData() {
     email: data.get("email")?.trim() || "",
     ownerStatus: data.get("ownerStatus") || "",
     timeline: data.get("timeline") || "",
-    propertyDetails: [data.get("propertyType") ? `Property type: ${data.get("propertyType")}` : "", addPropertyDetailsToggle?.checked ? (data.get("propertyDetails")?.trim() || "") : ""].filter(Boolean).join("\n"),
+    propertyDetails: [data.get("propertyType") ? `Property type: ${data.get("propertyType")}` : "", data.get("companyName")?.trim() ? `Company name: ${data.get("companyName").trim()}` : "", addPropertyDetailsToggle?.checked ? (data.get("propertyDetails")?.trim() || "") : ""].filter(Boolean).join("\n"),
     submittedAt: new Date().toISOString(),
     source: trackingData.leadSource || "Orovian Oasis Website",
     utmSource: trackingData.utm_source || "",
@@ -558,7 +557,7 @@ window.gm_authFailure = function gmAuthFailure() {
   if (addressInput) {
     addressInput.removeAttribute("readonly");
     addressInput.removeAttribute("disabled");
-    addressInput.placeholder = "Enter address, parcel ID, or property location";
+    addressInput.placeholder = "Address, parcel ID, or location";
   }
 
   if (manualAddressModeInput) {
