@@ -8,7 +8,7 @@
   <script src="portal-config.js"></script>
   <script>
     if (window.OROVIAN_PORTAL && window.OROVIAN_PORTAL.enabled === false) {
-      window.location.replace(window.OROVIAN_PORTAL.fallbackUrl || "property-intake.html");
+      window.location.replace(window.OROVIAN_PORTAL.fallbackUrl || "real-estate.html");
     }
   </script>
 
@@ -39,20 +39,20 @@
   /></noscript>
   <!-- End Meta Pixel Code -->
 
-  <title>Sell Property. Tour the Showcase. | Orovian Oasis</title>
-  <meta name="description" content="Enter Orovian Oasis to submit a property for review or explore the real estate showcase." />
+  <title>Orovian Oasis | Real Estate & Development</title>
+  <meta name="description" content="Commercial and residential real estate acquisitions, dispositions, and development concepts. Explore Orovian Oasis." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://orovianoasis.com/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Orovian Oasis" />
-  <meta property="og:title" content="Orovian Oasis | Choose Your Destination" />
-  <meta property="og:description" content="Submit a property for review or enter the Orovian Oasis showcase." />
+  <meta property="og:title" content="Orovian Oasis | Real Estate & Development" />
+  <meta property="og:description" content="Commercial and residential real estate acquisitions, dispositions, and development concepts. Explore Orovian Oasis." />
   <meta property="og:url" content="https://orovianoasis.com/" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Orovian Oasis | Choose Your Destination" />
-  <meta name="twitter:description" content="Choose your path: property intake or the Orovian Oasis showcase." />
+  <meta name="twitter:title" content="Orovian Oasis | Real Estate & Development" />
+  <meta name="twitter:description" content="Commercial and residential real estate acquisitions, dispositions, and development concepts. Explore Orovian Oasis." />
 
   <script type="application/ld+json">
   {
@@ -86,6 +86,7 @@
   <link rel="stylesheet" href="portal-mobile.css" />
   <link rel="stylesheet" href="portal-tablet.css" />
   <link rel="stylesheet" href="portal-fold-open.css" />
+  <link rel="stylesheet" href="company.css" />
   <link rel="icon" type="image/png" href="/assets/logo.png?v=2" />
   <link rel="shortcut icon" href="/assets/logo.png?v=2" />
   <link rel="apple-touch-icon" href="/assets/logo.png?v=2" />
@@ -114,19 +115,19 @@
         </span>
         <span class="portal-brand-copy">
           <span class="portal-brand-name">Orovian Oasis</span>
-          <span class="portal-brand-line">Two doors. One vision.</span>
+          <span class="portal-brand-line">Real estate · Investment · Development</span>
         </span>
       </a>
 
       <div class="portal-header-cue" aria-hidden="true">
         <span></span>
-        Choose your entrance
+        Two doors. One vision.
         <span></span>
       </div>
     </header>
 
-    <main class="portal-stage" aria-label="Choose an Orovian Oasis destination">
-      <a class="portal-choice portal-choice-intake" href="property-intake.html" data-portal-destination="property_intake" aria-label="Submit a property for review">
+    <main class="portal-stage" aria-label="Explore Orovian Oasis">
+      <a class="portal-choice portal-choice-intake" href="real-estate.html" data-portal-destination="property_intake" aria-label="Explore commercial and residential real estate">
         <span class="choice-backdrop" aria-hidden="true"></span>
         <span class="lane-trace-orb lane-trace-orb-intake lane-trace-orb-primary" aria-hidden="true"></span>
         <span class="lane-trace-orb lane-trace-orb-intake lane-trace-orb-secondary" aria-hidden="true"></span>
@@ -143,6 +144,7 @@
             <path class="scene-contour contour-a" d="M-15 244C77 190 132 266 222 209s158-87 310-10" />
             <path class="scene-contour contour-b" d="M-26 277c112-68 175 13 269-45s190-64 314-10" />
             <path class="scene-contour contour-c" d="M-10 304c94-42 181 4 270-43s160-50 278-17" />
+            <g class="commercial-silhouette"><path d="M20 287V114h75v173M32 114V94h51v20M35 137h17m12 0h17M35 162h17m12 0h17M35 187h17m12 0h17M35 212h17m12 0h17M35 237h17m12 0h17M421 287V167h74v120M437 189h15m14 0h15M437 214h15m14 0h15M437 239h15m14 0h15"/></g>
             <path class="house-halo" d="M112 153 259 43l149 110v134H112Z" />
             <path class="house-line" d="M112 153 259 43l149 110v134H112Z" />
             <path class="house-line" d="M72 174 259 33l190 141" />
@@ -162,10 +164,10 @@
           </svg>
         </span>
         <span class="choice-copy">
-          <span class="choice-kicker">Property Owners</span>
-          <span class="choice-title">Submit a Property</span>
-          <span class="choice-description">Share the details and explore a simple, direct as-is property review.</span>
-          <span class="choice-button">Start Property Intake <b aria-hidden="true">→</b></span>
+          <span class="choice-kicker">Commercial &amp; Residential</span>
+          <span class="choice-title">Real Estate</span>
+          <span class="choice-description">Acquisitions, dispositions and new possibilities.</span>
+          <span class="choice-button">Explore Real Estate <b aria-hidden="true">→</b></span>
         </span>
       </a>
 
@@ -173,11 +175,6 @@
         <span class="choice-backdrop" aria-hidden="true"></span>
         <span class="lane-trace-orb lane-trace-orb-showcase lane-trace-orb-primary" aria-hidden="true"></span>
         <span class="lane-trace-orb lane-trace-orb-showcase lane-trace-orb-secondary" aria-hidden="true"></span>
-        <!-- SHOWCASE STATUS STICKER: remove this span and the matching CSS block to remove the label. -->
-        <span class="showcase-status-sticker" aria-label="Showcase status: under construction">
-          <span>Under</span>
-          <strong>Construction</strong>
-        </span>
         <span class="choice-scene" aria-hidden="true">
           <svg class="scene-showcase" viewBox="0 0 520 320">
             <defs>
@@ -215,14 +212,14 @@
           </svg>
         </span>
         <span class="choice-copy">
-          <span class="choice-kicker">Explore the Vision</span>
-          <span class="choice-title">Enter the Showcase</span>
-          <span class="choice-description">Step into the creative side of Orovian Oasis and see what is taking shape.</span>
+          <span class="choice-kicker">Concepts &amp; Visualization</span>
+          <span class="choice-title">Development Showcase</span>
+          <span class="choice-description">Original concepts, design and immersive walkthroughs.</span>
           <span class="choice-button">View the Showcase <b aria-hidden="true">→</b></span>
         </span>
       </a>
 
-      <span class="portal-center-mark" aria-hidden="true"><i></i><b>OR</b><i></i></span>
+      <span class="portal-center-mark" aria-hidden="true"><i></i><b>✦</b><i></i></span>
     </main>
 
     <footer class="portal-footer">
@@ -245,7 +242,7 @@
         </a>
       </nav>
 
-      <p class="portal-copyright">© <span id="portalYear"></span> Orovian Oasis LLC. All rights reserved.</p>
+      <p class="portal-copyright">© <span id="portalYear"></span> Orovian Oasis LLC. <span class="portal-legal"><a href="about.html">About</a> · <a href="privacy-policy.html">Privacy</a> · <a href="terms-conditions.html">Terms</a></span></p>
 
       <div class="portal-contact-actions" aria-label="Contact Orovian Oasis">
         <a class="contact-button contact-phone" href="tel:+12059028988" data-contact="phone">

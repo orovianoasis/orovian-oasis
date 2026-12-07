@@ -1,0 +1,35 @@
+/* Revision 1: extend the existing cinematic palette, without altering device profiles. */
+.commercial-silhouette { fill:none; stroke:var(--mint); stroke-width:2; stroke-linejoin:round; opacity:.52; filter:drop-shadow(0 0 6px rgba(66,245,207,.48)); }
+.portal-brand-line { letter-spacing:.10em; }
+.portal-legal { display:block; margin-top:5px; }
+.portal-legal a { text-decoration:none; color:rgba(255,248,233,.75); }
+.portal-legal a:hover,.portal-legal a:focus-visible { color:var(--gold); text-decoration:underline; }
+@media (max-width:900px) and (orientation:portrait) { .portal-brand-line {font-size:clamp(.43rem,1.65vw,.57rem); letter-spacing:.07em} .portal-legal {display:inline; margin-left:.3em} }
+body.real-estate-page {overflow:auto; height:auto;}
+.real-estate-page .portal-shell {height:auto; min-height:100svh; grid-template-rows:var(--header-height) 1fr auto; overflow:hidden;}
+.real-estate-page .portal-footer {min-height:var(--footer-height);}
+.real-estate-stage {position:relative; z-index:3; width:min(1120px,100%); margin:auto; padding:clamp(18px,4vw,44px); display:grid; gap:clamp(18px,3vh,30px);}
+.real-back {justify-self:start; font-size:.83rem; color:var(--gold)!important; text-decoration:none;}
+.real-intro {text-align:center;}
+.real-kicker {color:var(--gold); text-transform:uppercase; font-size:.72rem; letter-spacing:.16em; font-weight:700; margin:0 0 8px;}
+.real-intro h1,.real-card h2 {font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; margin:0; line-height:1.05;}
+.real-intro h1 {font-size:clamp(3rem,6vw,5rem); color:var(--ivory);}
+.real-intro>p:last-child,.real-card>p:last-child {color:rgba(255,248,233,.78); line-height:1.55; margin:12px 0 0;}
+.real-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,2vw,24px);}
+.real-card {position:relative; overflow:hidden; isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end; min-height:260px; padding:clamp(20px,3vw,36px); border:1px solid rgba(255,214,107,.32); border-radius:20px 6px 20px 6px; background:linear-gradient(140deg,rgba(255,142,83,.13),rgba(3,2,6,.9) 75%);}
+.real-residential {border-color:rgba(66,245,207,.32); background:linear-gradient(140deg,rgba(66,245,207,.13),rgba(3,2,6,.9) 75%);}
+.real-residential .real-kicker {color:var(--mint);}
+.real-card h2 {font-size:clamp(2rem,3.4vw,3rem);}
+.real-art {position:absolute; z-index:-1; width:68%; max-height:90%; right:-4%; top:0; fill:none; stroke:var(--gold); stroke-width:1.5; opacity:.32; filter:drop-shadow(0 0 7px var(--orange)); animation:realDrift 9s ease-in-out infinite alternate;}
+.real-residential .real-art {stroke:var(--mint); filter:drop-shadow(0 0 7px var(--mint)); animation-delay:-4s;}
+.real-trace {stroke-dasharray:45 340; animation:realTrace 7s linear infinite;}
+@keyframes realDrift {from{transform:translate(-4%,3%)}to{transform:translate(2%,-3%)}}
+@keyframes realTrace {to{stroke-dashoffset:-385}}
+.real-connect {text-align:center;}
+.real-connect p {margin:0 0 13px; color:rgba(255,248,233,.85);}
+.real-actions {display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
+.real-button {display:inline-flex; align-items:center; gap:12px; color:#09060c!important; background:var(--gold); padding:12px 18px; border-radius:12px 4px 12px 4px; text-decoration:none; font-size:.86rem; font-weight:700; border:1px solid var(--gold); transition:box-shadow .2s,transform .2s;}
+.real-button.secondary {background:rgba(3,2,6,.72); color:var(--ivory)!important; border-color:rgba(66,245,207,.6);}
+.real-button:hover,.real-button:focus-visible {transform:translateY(-2px); box-shadow:0 0 22px rgba(255,214,107,.28);}
+@media(max-width:600px){.real-grid{grid-template-columns:1fr}.real-card{min-height:205px}.real-estate-stage{gap:18px}.real-intro>p:last-child{font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){.real-art,.real-trace{animation:none}.real-button{transition:none}}

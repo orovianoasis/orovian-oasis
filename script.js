@@ -214,6 +214,7 @@ function getFormDraftData() {
     email: data.get("email")?.trim() || "",
     ownerStatus: data.get("ownerStatus") || "",
     timeline: data.get("timeline") || "",
+    propertyType: data.get("propertyType") || "",
     addPropertyDetails: addPropertyDetailsToggle?.checked ? "yes" : "no",
     propertyDetails: data.get("propertyDetails")?.trim() || "",
     savedAt: new Date().toISOString()
@@ -260,6 +261,8 @@ function restoreFormDraft() {
   if (emailInput) emailInput.value = draft.email || "";
   if (ownerStatusInput) ownerStatusInput.value = draft.ownerStatus || "";
   if (timelineInput) timelineInput.value = draft.timeline || "";
+  const propertyTypeInput = form.querySelector('[name="propertyType"]');
+  if (propertyTypeInput) propertyTypeInput.value = draft.propertyType || "";
 
   const detailsOpen = draft.addPropertyDetails === "yes" || !!draft.propertyDetails;
 
@@ -298,7 +301,7 @@ function getFormData() {
     email: data.get("email")?.trim() || "",
     ownerStatus: data.get("ownerStatus") || "",
     timeline: data.get("timeline") || "",
-    propertyDetails: addPropertyDetailsToggle?.checked ? (data.get("propertyDetails")?.trim() || "") : "",
+    propertyDetails: [data.get("propertyType") ? `Property type: ${data.get("propertyType")}` : "", addPropertyDetailsToggle?.checked ? (data.get("propertyDetails")?.trim() || "") : ""].filter(Boolean).join("\n"),
     submittedAt: new Date().toISOString(),
     source: trackingData.leadSource || "Orovian Oasis Website",
     utmSource: trackingData.utm_source || "",
@@ -467,7 +470,7 @@ if (form) {
         error_message: "Production webhook missing"
       });
 
-      setMessage("Production webhook is not connected yet. Add your n8n production URL in script.js.", "error");
+      setMessage("The inquiry form is temporarily unavailable. Please email or call us directly.", "error");
       console.warn("Missing production webhook URL. Lead was not submitted:", lead);
       return;
     }
