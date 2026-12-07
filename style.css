@@ -1309,3 +1309,9 @@ body.modal-open {
 #propertyForm .inquiry-sale-pair { align-items: end; }
 /* Preserve the original two-column mobile layout where it fits;
    the existing narrow-screen fallback still prevents clipped controls. */
+
+/* Revision 07: center the Property Type placeholder and selected value only. */
+#propertyForm #propertyType {
+  text-align: center;
+  text-align-last: center;
+}
