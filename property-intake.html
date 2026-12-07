@@ -40,7 +40,7 @@ src="https://www.facebook.com/tr?id=1422354923049203&ev=PageView&noscript=1"
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Orovian Oasis" />
   <meta property="og:title" content="Property Inquiries | Orovian Oasis" />
-  <meta property="og:description" content="Share a commercial or residential property opportunity for preliminary review." />
+  <meta property="og:description" content="Share a commercial, residential or land opportunity for preliminary review." />
   <meta property="og:url" content="https://orovianoasis.com/property-intake.html" />
 
   <meta name="twitter:card" content="summary" />
@@ -102,22 +102,22 @@ src="https://www.facebook.com/tr?id=1422354923049203&ev=PageView&noscript=1"
         <div class="eyebrow about-eyebrow-trigger" id="aboutOrovianLink" role="button" tabindex="0" aria-label="About Orovian Oasis"><span></span>Orovian Oasis<span></span></div>
         <h1 id="hero-title">Property Inquiries</h1>
         <p class="hero-copy">
-          Share a commercial or residential property opportunity for preliminary review.
+          Share a commercial, residential or land opportunity for preliminary review.
         </p>
       </section>
 
-      <section class="form-section" aria-label="Property intake form">
+      <section class="form-section" aria-label="Property inquiry form">
         <div class="form-card">
           <form id="propertyForm" novalidate>
             <a id="howItWorksBtn" class="how-it-works-link" href="how-it-works.html">How does this work?</a>
 
             <div class="field full">
               <div class="address-label-row">
-  <label for="propertyAddress">🏡 Property Address <span>*</span></label>
+  <label for="propertyAddress">Property Address / Location <span>*</span></label>
 
   <label class="manual-address-toggle">
     <input id="manualAddressMode" name="manualAddressMode" type="checkbox" />
-    <span>Can’t find it?</span>
+    <span>Enter location manually</span>
   </label>
 </div>
 
@@ -155,17 +155,17 @@ src="https://www.facebook.com/tr?id=1422354923049203&ev=PageView&noscript=1"
               </div>
 
               <div class="field">
-      <label for="ownerStatus">🔑 Are you the owner? <span>*</span></label>
+      <label for="ownerStatus">Relationship to Property <span>*</span></label>
       <select id="ownerStatus" name="ownerStatus" required>
     <option value="" disabled selected>Select one</option>
-    <option value="yes">Yes</option>
-    <option value="no">No</option>
-    <option value="representing-owner">Representing the owner</option>
+    <option value="yes">Owner</option>
+    <option value="no">Other</option>
+    <option value="representing-owner">Owner representative</option>
   </select>
 </div>
 
               <div class="field">
-  <label for="timeline">⏳ Selling Timeline</label>
+  <label for="timeline">Potential Sale Timeline</label>
   <select id="timeline" name="timeline">
     <option value="" disabled selected>Select one</option>
     <option value="asap">ASAP</option>
@@ -184,7 +184,7 @@ src="https://www.facebook.com/tr?id=1422354923049203&ev=PageView&noscript=1"
 
               <div id="propertyDetailsWrap" class="property-details-wrap" aria-hidden="true">
                 <label for="propertyDetails" class="property-details-label">Anything else we should know?</label>
-                <textarea id="propertyDetails" name="propertyDetails" rows="3" maxlength="700" placeholder="Example: condition, access, tenant info, timeline, or anything else helpful."></textarea>
+                <textarea id="propertyDetails" name="propertyDetails" rows="3" maxlength="700" placeholder="Optional: parcel number, acreage, building size, occupancy, or any relevant information."></textarea>
               </div>
             </div>
 
@@ -263,7 +263,7 @@ src="https://www.facebook.com/tr?id=1422354923049203&ev=PageView&noscript=1"
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
   <script src="enhancements.js" defer></script>
   
   <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCI6r3soqm9Px3__VDz0xaMFQsuCbtXg1w&libraries=places&callback=initAutocomplete"></script>

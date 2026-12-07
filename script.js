@@ -112,7 +112,7 @@ if (manualAddressModeInput && addressInput) {
     if (googleFormattedAddressInput) googleFormattedAddressInput.value = "";
 
     addressInput.placeholder = manualModeOn
-      ? "Enter address, city, state, ZIP"
+      ? "Enter address, parcel ID, or property location"
       : "Start typing the property address";
 
     addressInput.removeAttribute("readonly");
@@ -278,7 +278,7 @@ function restoreFormDraft() {
 
   if (addressInput) {
     addressInput.placeholder = draft.manualAddressMode === "yes"
-      ? "Enter address, city, state, ZIP"
+      ? "Enter address, parcel ID, or property location"
       : "Start typing the property address";
   }
 }
@@ -532,7 +532,7 @@ window.gm_authFailure = function gmAuthFailure() {
   if (addressInput) {
     addressInput.removeAttribute("readonly");
     addressInput.removeAttribute("disabled");
-    addressInput.placeholder = "Enter address, city, state, ZIP";
+    addressInput.placeholder = "Enter address, parcel ID, or property location";
   }
 
   if (manualAddressModeInput) {
