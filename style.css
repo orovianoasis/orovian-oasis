@@ -1303,3 +1303,9 @@ body.modal-open {
   #propertyForm .inquiry-pair select { font-size: 0.94rem; padding-inline: 12px; }
   #propertyForm .address-label-row { flex-wrap: wrap; }
 }
+
+/* Revision 06: reorder inquiry fields without changing form data or validation. */
+#propertyForm .inquiry-type { grid-column: 1 / -1; }
+#propertyForm .inquiry-sale-pair { align-items: end; }
+/* Preserve the original two-column mobile layout where it fits;
+   the existing narrow-screen fallback still prevents clipped controls. */
