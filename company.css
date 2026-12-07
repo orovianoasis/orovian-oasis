@@ -50,3 +50,17 @@ html:is([data-portal-profile="mobile"],[data-portal-profile="fold-open"]) .real-
 @media(hover:hover) and (pointer:fine){.real-card:hover{border-color:var(--card-accent);box-shadow:0 0 22px color-mix(in srgb,var(--card-accent) 22%,transparent);transform:translateY(-2px);}.real-card:hover::after{transform:translateX(3px);}}
 .real-card:focus-visible{outline:2px solid var(--card-accent);outline-offset:4px;}
 @media(prefers-reduced-motion:reduce){.real-card,.real-card::after{transition:none;}.real-card:hover,.real-card:hover::after{transform:none;}}
+
+
+/* Revision 04: three equal category cards, arranged in an inverted triangle.
+   Touch phone and Fold layouts retain a single column in every orientation. */
+.real-land {--card-accent:var(--violet);border-color:rgba(165,118,255,.36);background:linear-gradient(140deg,rgba(165,118,255,.15),rgba(3,2,6,.9) 75%);}
+.real-land .real-kicker {color:var(--violet);}
+.real-land .real-art {stroke:var(--violet);filter:drop-shadow(0 0 7px var(--violet));animation-delay:-2s;}
+@media (min-width:761px) {
+  html:not([data-portal-profile="mobile"]):not([data-portal-profile="fold-open"]) .real-grid {grid-template-columns:repeat(4,minmax(0,1fr));}
+  html:not([data-portal-profile="mobile"]):not([data-portal-profile="fold-open"]) .real-grid>.real-card {grid-column:span 2;min-height:clamp(210px,25vh,260px);}
+  html:not([data-portal-profile="mobile"]):not([data-portal-profile="fold-open"]) .real-grid>.real-land {grid-column:2 / 4;}
+}
+@media (max-width:760px) {.real-grid>.real-card{grid-column:auto;}}
+html:is([data-portal-profile="mobile"],[data-portal-profile="fold-open"]) .real-grid>.real-card {grid-column:auto;}

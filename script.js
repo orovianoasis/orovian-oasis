@@ -201,7 +201,8 @@ function applyPropertyTypeFromEntry() {
   if (!typeInput) return;
   const entry = new URLSearchParams(window.location.search).get("type");
   const type = entry === "commercial" ? "Commercial" :
-    entry === "residential" ? "Residential" : "";
+    entry === "residential" ? "Residential" :
+    entry === "land" ? "Land" : "";
   if (!type) return;
   // On refresh, preserve a visitor's own changes rather than reapplying the
   // link default, provided the restored draft belongs to this same entry.
